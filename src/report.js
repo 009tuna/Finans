@@ -17,11 +17,7 @@ const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data');
 const REPORT_DIR = path.join(DATA, 'report');
 
-function loadConfig() {
-  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
-  if (process.env.FINNHUB_TOKEN) cfg.finnhubToken = process.env.FINNHUB_TOKEN;
-  return cfg;
-}
+const { loadConfig } = require('./config');
 function ymd(d) {
   return d.toISOString().slice(0, 10);
 }
