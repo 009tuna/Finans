@@ -1,7 +1,6 @@
 // Tüm pazarları çeker → OHLC serisi → indikatörler → skor/yorum → Supabase'e yazar.
 // US: Yahoo (fiyat+seri) + Finnhub (temel/analist). BIST: Yahoo. Kripto: CoinGecko.
 'use strict';
-const path = require('path');
 const { fetchManySeries } = require('./yahoo');
 const { fetchManyFundamentals } = require('./finnhub');
 const { fetchCryptoFull } = require('./coingecko');
@@ -15,16 +14,7 @@ const { computeMarketRegimes } = require('./market-regime');
 const {completedYahooHistory,completedCryptoHistory}=require('./daily-history');
 const {processStructuralObservations}=require('./structural-pipeline');
 
-const ROOT = path.join(__dirname, '..');
-const fs = require('fs');
-
-
-function loadConfig() {
-  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
-  // Env var varsa config.json'daki token'ı override et (GitHub Actions + Vercel için)
-  if (process.env.FINNHUB_TOKEN) cfg.finnhubToken = process.env.FINNHUB_TOKEN;
-  return cfg;
-}
+const { loadConfig } = require('./config');
 
 async function loadHistory() {
   try {

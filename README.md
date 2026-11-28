@@ -10,6 +10,8 @@ hazırlayan kişisel sistem.
 ---
 
 ## Hızlı başlangıç
+Finnhub erişimi için `FINNHUB_TOKEN` ortam değişkenini ayarlayın (`.env.local`, GitHub Actions secret veya Vercel environment variable). `config.json` yalnız takip listesi ve herkese açık ayarlar içindir; buraya token yazmayın. Ortam değişkeni yoksa eski bir dosya token'ına geri dönülmez ve Finnhub verisi alınamaz.
+
 **`start-dashboard.bat`** → tarayıcıda panel açılır: **http://localhost:5174**
 Veri yoksa **↻ Yenile**'ye basın.
 
@@ -57,6 +59,10 @@ OBV, getiriler (1h/1a/3a/6a/1y), 52H bant konumu, altın/ölüm kesişimi.
 
 ## Takip listesi
 `config.json` → `watchlists` (us / bist / crypto). Değiştir, kaydet, panelde **↻ Yenile**.
+
+## Yerel çalışma notları
+
+`data/_private/` yalnız yerel ajan notları içindir ve Git dışında tutulur. Klasör adının tek başına erişim koruması sağlamadığını unutmayın; bu dizindeki dosyaları `git add -f` ile yayımlamayın. Public teknik dokümanlar, özel çalışma notlarından ayrı gözden geçirilir.
 
 ---
 
